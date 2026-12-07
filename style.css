@@ -265,3 +265,8 @@ footer.site{border-top:1px solid var(--rule);padding:40px 0 48px;font-size:13px;
 .group-h{font-family:var(--serif);font-size:17px;color:var(--ink);margin:34px 0 4px;padding-top:22px;border-top:1px solid var(--ink)}
 .links.sub b{font-weight:500}
 @media print{.chshare,.cv-links,.inbook{display:none!important}}
+
+/* My Story 글: 사진 자리, 태그 */
+.prose .photo{font-family:var(--sans);font-size:13px;color:var(--muted);background:var(--soft);border:1px dashed var(--rule);padding:22px 16px;text-align:center;margin:0 0 1.6em}
+.tags{font-size:13px;color:var(--muted);margin-bottom:28px}
+.tags span{display:inline-block;margin:0 10px 6px 0}
