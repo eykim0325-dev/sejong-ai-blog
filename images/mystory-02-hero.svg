@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="책상 앞 사람이 노트북에 묻고, 묻기, 확인, 다시 묻기 계단을 오르는 그림">
+  <rect width="1200" height="675" fill="#FAFAF7"/>
+  <rect x="0" y="560" width="1200" height="115" fill="#F2F1EC"/>
+  <line x1="0" y1="560" x2="1200" y2="560" stroke="#E4E3DE" stroke-width="2"/>
+  <!-- 계단 -->
+  <g fill="#FAFAF7" stroke="#1F2A44" stroke-width="3">
+    <rect x="700" y="470" width="150" height="90"/>
+    <rect x="850" y="390" width="150" height="170"/>
+    <rect x="1000" y="310" width="150" height="250"/>
+  </g>
+  <g font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="26" fill="#1F2A44" text-anchor="middle" font-weight="600">
+    <text x="775" y="525">묻기</text><text x="925" y="485">확인</text><text x="1075" y="445">다시 묻기</text>
+  </g>
+  <!-- 깃발 -->
+  <line x1="1120" y1="310" x2="1120" y2="210" stroke="#1A1A1A" stroke-width="3"/>
+  <path d="M1120 212 L1170 230 L1120 248 Z" fill="#1F2A44"/>
+  <!-- 책상과 사람 -->
+  <rect x="120" y="430" width="440" height="16" fill="#1A1A1A"/>
+  <line x1="150" y1="446" x2="150" y2="560" stroke="#1A1A1A" stroke-width="6"/>
+  <line x1="530" y1="446" x2="530" y2="560" stroke="#1A1A1A" stroke-width="6"/>
+  <circle cx="210" cy="290" r="38" fill="#FAFAF7" stroke="#1A1A1A" stroke-width="4"/>
+  <path d="M150 430 Q150 340 210 335 Q270 340 270 430 Z" fill="#1F2A44"/>
+  <!-- 노트북 -->
+  <path d="M330 430 L520 430 L540 420 L310 420 Z" fill="#1A1A1A"/>
+  <rect x="350" y="300" width="160" height="120" rx="6" fill="#FAFAF7" stroke="#1A1A1A" stroke-width="4"/>
+  <g stroke="#8C8C88" stroke-width="6" stroke-linecap="round">
+    <line x1="372" y1="330" x2="488" y2="330"/><line x1="372" y1="352" x2="470" y2="352"/><line x1="372" y1="374" x2="480" y2="374"/>
+  </g>
+  <line x1="372" y1="396" x2="440" y2="396" stroke="#1F2A44" stroke-width="6" stroke-linecap="round"/>
+  <!-- 말풍선 -->
+  <rect x="120" y="120" width="330" height="110" rx="14" fill="#FAFAF7" stroke="#1A1A1A" stroke-width="3"/>
+  <path d="M200 230 L215 262 L240 230" fill="#FAFAF7" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="202" y1="229" x2="238" y2="229" stroke="#FAFAF7" stroke-width="5"/>
+  <text x="285" y="168" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="28" fill="#1A1A1A" text-anchor="middle">한 줄만 고쳐서</text>
+  <text x="285" y="206" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="28" fill="#1A1A1A" text-anchor="middle" font-weight="700">다시 물어볼게요</text>
+  <!-- 점선 화살표 -->
+  <path d="M560 380 Q640 300 760 440" fill="none" stroke="#1F2A44" stroke-width="3" stroke-dasharray="10 10"/>
+  <path d="M760 440 L742 432 L754 418 Z" fill="#1F2A44"/>
+</svg>
