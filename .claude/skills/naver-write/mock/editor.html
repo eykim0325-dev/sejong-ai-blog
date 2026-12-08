@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>모의 글쓰기 화면 (시험용, 네이버 아님)</title>
+<!--
+  naver-save-draft.mjs 시험용 모의 에디터. 스마트에디터 ONE의 이름(클래스)을 흉내 낸다.
+  ?flaky=3 을 붙이면 긴 줄(20자 넘는 줄) 입력을 세 번에 한 번 버려서 '줄 빠짐'을 흉내 낸다.
+-->
+<style>
+  body{font-family:sans-serif;margin:20px;max-width:900px}
+  .bar{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #ccc;padding-bottom:8px;position:relative}
+  .bar button{font-size:12px}
+  .pop{position:absolute;top:30px;background:#fff;border:1px solid #999;padding:6px;display:none;z-index:5}
+  .pop.on{display:block}
+  .save{position:absolute;right:20px;top:10px}
+  .se-documentTitle .se-text-paragraph{font-size:28px;border-bottom:1px solid #eee;min-height:1.4em;outline:none}
+  .se-module{min-height:300px;outline:none;font-size:15px;color:#000}
+  .se-text-paragraph{margin:0 0 4px;min-height:1.2em}
+  .se-text-paragraph-sectionTitle{border-left:3px solid #999;padding-left:6px}
+  blockquote.se-quotation{border-left:4px solid #777;margin:8px 0;padding-left:10px;color:#555}
+</style>
+</head>
+<body>
+<div class="save"><button type="button" id="saveBtn">저장</button> <button type="button" id="pubBtn">발행</button> <span id="saved"></span></div>
+<div class="se-help-panel"><button class="se-help-panel-close-button" onclick="this.parentNode.remove()">도움말 닫기</button></div>
+<div class="bar">
+  <button class="se-text-format-toolbar-button" data-pop="fmt">본문</button>
+  <div class="pop" id="fmt"><button class="se-toolbar-option-text-format-text-button" data-fmt="text">본문</button><button class="se-toolbar-option-text-format-sectionTitle-button" data-fmt="sectionTitle">소제목</button></div>
+  <button class="se-font-size-code-toolbar-button" data-pop="fs">15</button>
+  <div class="pop" id="fs"></div>
+  <button class="se-bold-toolbar-button" id="bold">B</button>
+  <button class="se-font-color-toolbar-button" data-pop="pal" data-mode="color">글자색</button>
+  <button class="se-background-color-toolbar-button" data-pop="pal" data-mode="bg">배경색</button>
+  <div class="pop" id="pal">
+    <button data-color="#000000">검정</button><button data-color="#ff0010">빨강</button>
+    <button class="se-color-picker-more-button" id="more">더보기</button>
+    <span id="custom" style="display:none"><input class="se-selected-color-hex" size="7"><button class="se-color-apply-button" id="apply">확인</button></span>
+  </div>
+  <button class="se-insert-quotation-default-toolbar-button" id="quote">인용구</button>
+</div>
+<div class="se-component se-documentTitle"><p class="se-text-paragraph" contenteditable="true"></p></div>
+<div class="se-main-container">
+  <div class="se-component se-text"><div class="se-module" contenteditable="true"><p class="se-text-paragraph"><br></p></div></div>
+</div>
+<script>
+document.execCommand('defaultParagraphSeparator', false, 'p');
+const editor = document.querySelector('.se-module');
+let saved = null, mode = 'color';
+window.__dropped = 0; window.__published = 0; window.__saved = 0;
+document.addEventListener('selectionchange', () => {
+  const s = getSelection();
+  if (s.rangeCount && editor.contains(s.anchorNode)) saved = s.getRangeAt(0).cloneRange();
+});
+// 툴바를 눌러도 선택이 풀리지 않게
+document.querySelectorAll('.bar button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
+function restore(){ if(!saved) return null; const s=getSelection(); s.removeAllRanges(); s.addRange(saved); return saved; }
+function wrap(style, tag='span'){
+  const r = restore(); if(!r || r.collapsed) return;
+  const paras = [...editor.querySelectorAll('.se-text-paragraph')].filter(p => r.intersectsNode(p));
+  for (const p of paras) {
+    const pr = document.createRange(); pr.selectNodeContents(p);
+    if (r.compareBoundaryPoints(Range.START_TO_START, pr) > 0) pr.setStart(r.startContainer, r.startOffset);
+    if (r.compareBoundaryPoints(Range.END_TO_END, pr) < 0) pr.setEnd(r.endContainer, r.endOffset);
+    if (pr.collapsed) continue;
+    const el = document.createElement(tag); Object.assign(el.style, style);
+    el.appendChild(pr.extractContents()); pr.insertNode(el);
+  }
+  closePops();
+}
+function closePops(){ document.querySelectorAll('.pop').forEach(p=>p.classList.remove('on')); document.getElementById('custom').style.display='none'; }
+document.querySelectorAll('[data-pop]').forEach(b => b.addEventListener('click', () => {
+  closePops(); if (b.dataset.mode) mode = b.dataset.mode;
+  document.getElementById(b.dataset.pop).classList.add('on');
+}));
+const fs = document.getElementById('fs');
+[11,13,15,16,19,24,28,30,34,38].forEach(n => {
+  const b = document.createElement('button'); b.className = `se-toolbar-option-font-size-code-fs${n}-button`; b.textContent = n;
+  b.addEventListener('mousedown', e => e.preventDefault());
+  b.onclick = () => wrap({fontSize: n + 'px'}); fs.appendChild(b);
+});
+function color(hex){ wrap(mode === 'bg' ? {backgroundColor: hex} : {color: hex}); }
+document.querySelectorAll('#pal [data-color]').forEach(b => b.onclick = () => color(b.dataset.color));
+document.getElementById('more').onclick = () => { document.getElementById('custom').style.display = 'inline'; };
+document.getElementById('apply').onclick = () => { color('#' + document.querySelector('.se-selected-color-hex').value); };
+document.getElementById('bold').onclick = () => wrap({}, 'b');
+document.querySelectorAll('[data-fmt]').forEach(b => b.onclick = () => {
+  const r = restore(); if (!r) return;
+  editor.querySelectorAll('.se-text-paragraph').forEach(p => { if (r.intersectsNode(p)) p.classList.toggle('se-text-paragraph-sectionTitle', b.dataset.fmt === 'sectionTitle'); });
+  closePops();
+});
+document.getElementById('quote').onclick = () => {
+  const r = restore(); if (!r) return;
+  let p = r.startContainer; while (p && !(p.classList && p.classList.contains('se-text-paragraph'))) p = p.parentNode;
+  if (!p) return;
+  const q = document.createElement('blockquote'); q.className = 'se-quotation';
+  p.parentNode.insertBefore(q, p); q.appendChild(p);
+};
+// 줄 빠짐 흉내
+const flaky = Number(new URLSearchParams(location.search).get('flaky') || 0);
+let longCount = 0;
+editor.addEventListener('beforeinput', e => {
+  if (flaky && e.inputType === 'insertText' && e.data && e.data.length > 20 && (++longCount % flaky === 0)) { e.preventDefault(); window.__dropped++; document.body.dataset.dropped = window.__dropped; }
+});
+// 새 문단에도 이름 달기
+editor.addEventListener('input', () => { editor.querySelectorAll(':scope > p, blockquote > p').forEach(p => p.classList.add('se-text-paragraph')); });
+document.getElementById('saveBtn').onclick = () => { window.__saved++; document.body.dataset.saved = window.__saved; document.getElementById('saved').textContent = '임시저장 ' + window.__saved; };
+document.getElementById('pubBtn').onclick = () => { window.__published++; document.body.dataset.published = window.__published; };
+</script>
+</body>
+</html>

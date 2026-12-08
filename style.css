@@ -279,3 +279,18 @@ footer.site{border-top:1px solid var(--rule);padding:40px 0 48px;font-size:13px;
 .made ol{margin:6px 0 10px 1.2em}
 .made li{margin-bottom:6px}
 .made code{font-size:13px;color:var(--text)}
+
+/* My Story 글 서식 (가독성): 색은 남색 #003960, 파랑 #0078CB 두 가지만 */
+.story{--navy:#003960;--blue:#0078CB}
+.story .post-h h1{color:var(--navy)}
+.story .prose{font-size:17px;line-height:1.9;color:#333;text-align:left}
+.story .prose h2{font-family:var(--sans);font-size:24px;line-height:1.4;font-weight:700;color:var(--navy);margin:2.2em 0 .8em;padding-left:14px;border-left:5px solid var(--blue)}
+.story .prose h3:not(.part){font-family:var(--sans);font-size:19px;line-height:1.45;font-weight:700;color:var(--blue);margin:1.8em 0 .6em}
+.story .prose strong{font-weight:700;color:var(--ink);background:#FFF8B2;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.story .prose blockquote{background:var(--soft);border:0;border-radius:6px;padding:18px 22px;margin:1.4em 0 1.6em;font-size:16px;line-height:1.8;color:#333}
+.story .post-hero,.story .prose figure{max-width:520px;margin-left:auto;margin-right:auto}
+.story .post-hero img,.story .prose figure img{aspect-ratio:16/9;object-fit:cover}
+.story .post-hero figcaption,.story .prose figcaption{text-align:center}
+.story table.cmp th.yes{color:var(--navy);border-top-color:var(--navy)}
+.story table.cmp td.yes{color:var(--navy)}
+.story .today .qq{color:var(--navy)}
