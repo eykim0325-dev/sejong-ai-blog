@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="누가 읽나요, 무엇을 위해, 어떤 모양으로 세 줄 맥락 카드가 AI 초안으로 이어지는 그림">
+  <rect width="1200" height="675" fill="#FAFAF7"/>
+  <text x="330" y="110" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="28" fill="#1A1A1A" text-anchor="middle" font-weight="700">맥락 세 줄</text>
+  <g font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="30">
+    <rect x="130" y="150" width="400" height="100" rx="10" fill="#F2F1EC" stroke="#E4E3DE" stroke-width="2"/>
+    <text x="170" y="212" fill="#1F2A44" font-weight="700">1</text><text x="210" y="212" fill="#1A1A1A">누가 읽나요</text>
+    <rect x="130" y="280" width="400" height="100" rx="10" fill="#F2F1EC" stroke="#E4E3DE" stroke-width="2"/>
+    <text x="170" y="342" fill="#1F2A44" font-weight="700">2</text><text x="210" y="342" fill="#1A1A1A">무엇을 위한 글인가요</text>
+    <rect x="130" y="410" width="400" height="100" rx="10" fill="#F2F1EC" stroke="#E4E3DE" stroke-width="2"/>
+    <text x="170" y="472" fill="#1F2A44" font-weight="700">3</text><text x="210" y="472" fill="#1A1A1A">어떤 모양이면 좋나요</text>
+  </g>
+  <path d="M540 200 Q640 330 540 460" fill="none" stroke="#E4E3DE" stroke-width="3"/>
+  <line x1="590" y1="330" x2="740" y2="330" stroke="#1F2A44" stroke-width="4"/>
+  <path d="M740 330 l-18 -10 v20 Z" fill="#1F2A44"/>
+  <rect x="770" y="150" width="300" height="360" rx="6" fill="#FAFAF7" stroke="#1F2A44" stroke-width="3"/>
+  <text x="920" y="200" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" fill="#1F2A44" text-anchor="middle" font-weight="700">내 일에 맞는 초안</text>
+  <g stroke="#8C8C88" stroke-width="8" stroke-linecap="round">
+    <line x1="810" y1="250" x2="1030" y2="250"/><line x1="810" y1="290" x2="1000" y2="290"/>
+    <line x1="810" y1="330" x2="1020" y2="330"/><line x1="810" y1="370" x2="960" y2="370"/>
+    <line x1="810" y1="410" x2="1010" y2="410"/>
+  </g>
+  <rect x="805" y="445" width="150" height="34" rx="4" fill="#F2F1EC"/>
+  <text x="880" y="469" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="18" fill="#1F2A44" text-anchor="middle">[확인 필요]</text>
+  <text x="600" y="590" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="24" fill="#666" text-anchor="middle">AI는 내가 건넨 맥락만큼 답해요</text>
+</svg>

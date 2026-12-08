@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="빈 화면에서 시작하는 페이지와 AI 초안에서 시작해 확인 표시를 한 페이지 비교">
+  <rect width="1200" height="675" fill="#FAFAF7"/>
+  <g font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="28" text-anchor="middle">
+    <text x="330" y="90" fill="#8C8C88">빈 화면에서 시작</text>
+    <text x="870" y="90" fill="#1F2A44" font-weight="700">초안에서 시작</text>
+  </g>
+  <!-- 왼쪽: 빈 페이지 -->
+  <rect x="190" y="130" width="280" height="400" rx="6" fill="#FAFAF7" stroke="#8C8C88" stroke-width="3"/>
+  <line x1="230" y1="180" x2="230" y2="215" stroke="#1A1A1A" stroke-width="4"/>
+  <g fill="#E4E3DE"><circle cx="300" cy="470" r="6"/><circle cx="330" cy="470" r="6"/><circle cx="360" cy="470" r="6"/></g>
+  <!-- 오른쪽: 초안 페이지 -->
+  <rect x="730" y="130" width="280" height="400" rx="6" fill="#FAFAF7" stroke="#1F2A44" stroke-width="3"/>
+  <g stroke="#8C8C88" stroke-width="8" stroke-linecap="round">
+    <line x1="770" y1="185" x2="960" y2="185"/><line x1="770" y1="225" x2="930" y2="225"/>
+    <line x1="770" y1="305" x2="950" y2="305"/><line x1="770" y1="345" x2="900" y2="345"/>
+  </g>
+  <rect x="762" y="250" width="200" height="30" fill="#F2F1EC"/>
+  <line x1="770" y1="265" x2="940" y2="265" stroke="#1F2A44" stroke-width="8" stroke-linecap="round"/>
+  <path d="M975 258 l10 12 l20 -24" fill="none" stroke="#1F2A44" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="762" y="410" width="215" height="80" rx="4" fill="#F2F1EC"/>
+  <g stroke="#1A1A1A" stroke-width="6" stroke-linecap="round">
+    <line x1="780" y1="438" x2="955" y2="438"/><line x1="780" y1="465" x2="900" y2="465"/>
+  </g>
+  <text x="870" y="580" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="22" fill="#1F2A44" text-anchor="middle">확인은 내가, 마지막 문단은 내 말로</text>
+  <!-- 가운데 화살표 -->
+  <line x1="510" y1="330" x2="690" y2="330" stroke="#1A1A1A" stroke-width="3"/>
+  <path d="M690 330 l-16 -9 v18 Z" fill="#1A1A1A"/>
+  <text x="600" y="310" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="20" fill="#666" text-anchor="middle">시작하는 자리</text>
+</svg>
